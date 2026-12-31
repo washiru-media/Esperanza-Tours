@@ -24,14 +24,14 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
   if (!page) notFound();
 
   const supabase = await createClient();
-  const [{ data: destinations }, { data: packages }] = await Promise.all([
-    slug === "destinations"
-      ? supabase.from("destinations").select("id,name,region,description,image_url").eq("is_active", true).order("name")
-      : Promise.resolve({ data: [] as any[] }),
-    slug === "tour-packages"
-      ? supabase.from("tour_packages").select("id,destination_id,name,description,duration_days,price_kes,image_url").eq("is_active", true).order("created_at", { ascending: false })
-      : Promise.resolve({ data: [] as any[] })
-  ]);
+  const destinationsResult = slug === "destinations"
+    ? await supabase.from("destinations").select("id,name,region,description,image_url").eq("is_active", true).order("name")
+    : { data: [] as { id: string; name: string; region: string | null; description: string | null; image_url: string | null }[] };
+  const packagesResult = slug === "tour-packages"
+    ? await supabase.from("tour_packages").select("id,destination_id,name,description,duration_days,price_kes,image_url").eq("is_active", true).order("created_at", { ascending: false })
+    : { data: [] as { id: string; destination_id: string | null; name: string; description: string | null; duration_days: number | null; price_kes: number; image_url: string | null }[] };
+  const destinations = destinationsResult.data;
+  const packages = packagesResult.data;
   const destinationIds = (packages ?? []).map(p => p.destination_id).filter(Boolean);
   const { data: linkedDestinations } = destinationIds.length
     ? await supabase.from("destinations").select("id,name").in("id", destinationIds)
