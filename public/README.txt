@@ -1,0 +1,1 @@
+Place approved brand logos, favicon files and licensed destination photography in this folder. The starter currently uses remote Unsplash images as temporary visual placeholders. Replace them with your own licensed/approved Esperanza Tourism photography before launch.
