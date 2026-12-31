@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, Phone } from "lucide-react";
 
@@ -9,9 +10,8 @@ const links = [
 export default function Header() {
   return <header className="sticky top-0 z-50 border-b border-[#e9e2d5] bg-[#f7f4ed]/95 backdrop-blur">
     <div className="container flex h-[76px] items-center justify-between gap-6">
-      <Link href="/" className="leading-tight">
-        <span className="serif block text-[25px] tracking-[.08em] text-[#123c32]">ESPERANZA</span>
-        <span className="block text-[9px] tracking-[.38em] text-[#9b7c48]">TOURISM</span>
+      <Link href="/" aria-label="Esperanza Tourism home" className="relative block h-[66px] w-[150px] shrink-0 sm:w-[175px]">
+        <Image src="/esperanza-tourism-logo.svg" alt="Esperanza Tourism" fill priority sizes="175px" className="object-contain object-left" />
       </Link>
       <nav className="hidden items-center gap-7 lg:flex">
         {links.map(([label, href]) => <Link key={href} href={href} className="text-[11px] font-semibold uppercase tracking-[.12em] text-[#34443c] hover:text-[#a3834d]">{label}</Link>)}

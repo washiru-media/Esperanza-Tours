@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="100" fill="#fffaf1"/><rect x="10" y="10" width="492" height="492" rx="90" fill="none" stroke="#f07800" stroke-width="13"/>
+<circle cx="256" cy="250" r="150" fill="#f47a00"/>
+<path d="M285 365c-8-70-9-110-2-150l-20-19 31 7 16-24 7 28 24-5-19 20c4 50 5 96-2 143z" fill="#080808"/>
+<g fill="#080808"><path d="M286 218C205 110 130 145 110 166c70-2 120 20 176 62-58-67-54-126-38-155 58 35 65 85 38 144 16-94 85-124 137-109-25 50-66 81-137 109 70-43 140-44 185-18-37 44-96 61-185 18 72 10 118 43 136 86-64 2-113-26-136-86-7 58-44 96-86 105 1-49 27-84 86-105-61 13-109 1-140-30 49-27 95-20 140 30z"/></g>
+<path d="M65 230c70-75 120-35 180 0-75-25-120-35-150 20 55 42 105 35 155 15" fill="none" stroke="#080808" stroke-width="11" stroke-linecap="round"/>
+<path d="M85 360Q256 300 427 360" fill="none" stroke="#080808" stroke-width="14"/>
+<text x="256" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="51" font-weight="bold" fill="#080808">ESPERANZA</text>
+<text x="256" y="474" text-anchor="middle" font-family="cursive" font-size="53" font-style="italic" font-weight="bold" fill="#f05a00">Tourism</text>
+</svg>
