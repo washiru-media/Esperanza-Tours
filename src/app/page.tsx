@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDown, Compass, ShieldCheck, Sparkles } from "lucide-react";
 import PackageCard from "@/components/PackageCard";
 import GalleryOrbit from "@/components/GalleryOrbit";
+import SafariMorphShowcase from "@/components/SafariMorphShowcase";
 import { packages, services } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 
@@ -10,17 +11,36 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const supabase = await createClient();
   const { data: gallery } = await supabase.from("gallery_images").select("id,title,caption,image_url").eq("is_published", true).order("display_order", { ascending: true }).order("created_at", { ascending: false });
+
   return <>
-    <section className="relative min-h-[650px] overflow-hidden bg-[#201b17] text-white">
-      <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2200&q=90" alt="African safari landscape" className="absolute inset-0 h-full w-full object-cover opacity-55"/>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#100e0c]/90 via-[#151311]/55 to-transparent"/>
-      <div className="container relative flex min-h-[650px] items-center py-20"><div className="max-w-2xl">
-        <p className="eyebrow">Discover more. Experience deeply.</p>
-        <h1 className="serif mt-6 text-5xl leading-[1.08] sm:text-7xl">Journeys that stay with you.</h1>
-        <p className="mt-6 max-w-lg text-base leading-8 text-white/80">From the wild beauty of Kenya to extraordinary escapes beyond, let us shape a journey that feels entirely your own.</p>
-        <div className="mt-9 flex flex-wrap gap-3"><Link href="/tour-packages" className="btn-primary">Explore experiences</Link><Link href="/custom-travel" className="btn-outline">Design my journey</Link></div>
-      </div></div>
-      <div className="absolute bottom-7 right-8 hidden items-center gap-3 text-[9px] uppercase tracking-[.25em] text-white/70 md:flex"><ArrowDown size={14}/> Scroll to discover</div>
+    <section className="relative isolate min-h-[900px] overflow-hidden bg-[#201b17] text-white sm:min-h-[850px]">
+      <img
+        src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2200&q=90"
+        alt="African safari landscape"
+        className="absolute inset-0 h-full w-full object-cover opacity-45"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#100e0c]/75 via-[#151311]/35 to-[#100e0c]/90" />
+      <div className="container relative z-10 flex min-h-[900px] items-start pb-[390px] pt-14 sm:min-h-[850px] sm:pb-[390px] sm:pt-20">
+        <div className="max-w-2xl">
+          <p className="eyebrow">Discover more. Experience deeply.</p>
+          <h1 className="serif mt-4 max-w-xl text-4xl leading-[1.08] sm:mt-5 sm:text-6xl lg:text-7xl">
+            Journeys that stay with you.
+          </h1>
+          <p className="mt-4 max-w-lg text-sm leading-7 text-white/85 sm:mt-5 sm:text-base sm:leading-8">
+            From the wild beauty of Kenya to extraordinary escapes beyond, let us shape a journey that feels entirely your own.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
+            <Link href="/tour-packages" className="btn-primary">Explore experiences</Link>
+            <Link href="/custom-travel" className="btn-outline">Design my journey</Link>
+          </div>
+        </div>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 z-20">
+        <SafariMorphShowcase />
+      </div>
+      <div className="absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 items-center gap-3 text-[9px] uppercase tracking-[.25em] text-white/65 xl:flex">
+        <ArrowDown size={14} /> Discover Africa
+      </div>
     </section>
 
     {gallery && gallery.length > 0 && (
@@ -28,7 +48,6 @@ export default async function Home() {
         <GalleryOrbit items={gallery} />
       </div>
     )}
-
 
     <section className="bg-[#24201d] text-white"><div className="container grid gap-8 py-7 sm:grid-cols-3">
       {[[ "Curated experiences","Thoughtful journeys, selected with care",Compass],["Personal service","A dedicated team from planning to return",Sparkles],["Travel with confidence","Clear guidance and dependable support",ShieldCheck]].map(([title, desc, Icon]) => { const I = Icon as typeof Compass; return <div key={title as string} className="flex items-center gap-4"><I size={25} className="text-[#f26a00]"/><div><p className="text-sm font-semibold">{title as string}</p><p className="mt-1 text-xs text-white/60">{desc as string}</p></div></div>; })}
