@@ -35,10 +35,10 @@
 
 
 /* Cinematic morphing safari and heritage hero */
-.safari-showcase{position:relative;height:330px;overflow:hidden;background:#17130f;border-top:1px solid rgba(255,255,255,.18);isolation:isolate}
+.safari-showcase{position:relative;height:290px;overflow:hidden;background:transparent;border:0;isolation:isolate;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 12%,#000 35%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 12%,#000 35%)}
 .safari-showcase-image{position:absolute;inset:0;overflow:hidden;animation:safari-morph-reveal 1.25s cubic-bezier(.2,.75,.2,1) both}
 .safari-showcase-image img{width:100%;height:100%;object-fit:cover;object-position:center 43%;transform:scale(1.06);animation:safari-image-drift 8s ease-in-out both}
-.safari-showcase-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,8,.88) 0%,rgba(12,10,8,.48) 48%,rgba(12,10,8,.12) 100%),linear-gradient(0deg,rgba(12,10,8,.55),transparent 65%)}
+.safari-showcase-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,8,.72) 0%,rgba(12,10,8,.25) 58%,rgba(12,10,8,.05) 100%),linear-gradient(0deg,rgba(12,10,8,.48),transparent 55%)}
 .safari-showcase-content{position:relative;z-index:2;display:flex;height:100%;max-width:1160px;margin:0 auto;padding:34px 24px 28px;align-items:flex-end;justify-content:space-between;gap:20px}
 .safari-showcase-copy{max-width:620px;animation:safari-copy-in .8s .12s both}
 .safari-showcase-tag{display:inline-flex;align-items:center;gap:7px;color:#ffb06e;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
@@ -57,5 +57,5 @@
 @keyframes safari-morph-reveal{0%{opacity:0;clip-path:ellipse(0% 0% at 70% 55%);transform:scale(1.12);filter:blur(9px)}55%{opacity:1;clip-path:ellipse(90% 100% at 55% 50%);filter:blur(1px)}100%{opacity:1;clip-path:ellipse(150% 150% at 50% 50%);transform:scale(1);filter:blur(0)}}
 @keyframes safari-image-drift{0%{transform:scale(1.16) translateX(2%)}100%{transform:scale(1.04) translateX(-1%)}}
 @keyframes safari-copy-in{0%{opacity:0;transform:translateY(22px);filter:blur(5px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
-@media(max-width:640px){.safari-showcase{height:300px}.safari-showcase-content{padding:25px 20px 23px;align-items:flex-end}.safari-showcase-copy{max-width:100%}.safari-showcase-copy h2{font-size:31px}.safari-showcase-place{max-width:250px;font-size:11px}.safari-showcase-controls{position:absolute;right:18px;bottom:22px;gap:9px}.safari-showcase-dots{gap:4px}.safari-showcase-dots button{width:5px;height:5px}.safari-showcase-dots button.active{width:17px}.safari-showcase-arrow{width:31px;height:31px}.safari-showcase-index{right:18px;top:17px}.safari-showcase-vignette{background:linear-gradient(90deg,rgba(12,10,8,.82),rgba(12,10,8,.24)),linear-gradient(0deg,rgba(12,10,8,.65),transparent 75%)}}
+@media(max-width:640px){.safari-showcase{height:235px}.safari-showcase-content{padding:25px 20px 23px;align-items:flex-end}.safari-showcase-copy{max-width:100%}.safari-showcase-copy h2{font-size:31px}.safari-showcase-place{max-width:250px;font-size:11px}.safari-showcase-controls{position:absolute;right:18px;bottom:22px;gap:9px}.safari-showcase-dots{gap:4px}.safari-showcase-dots button{width:5px;height:5px}.safari-showcase-dots button.active{width:17px}.safari-showcase-arrow{width:31px;height:31px}.safari-showcase-index{right:18px;top:17px}.safari-showcase-vignette{background:linear-gradient(90deg,rgba(12,10,8,.76),rgba(12,10,8,.18)),linear-gradient(0deg,rgba(12,10,8,.55),transparent 65%)}}
 @media(prefers-reduced-motion:reduce){.safari-showcase-image,.safari-showcase-image img,.safari-showcase-copy{animation:none!important}}
