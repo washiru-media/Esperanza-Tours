@@ -2,8 +2,13 @@ import Link from "next/link";
 import { ArrowDown, Compass, ShieldCheck, Sparkles } from "lucide-react";
 import PackageCard from "@/components/PackageCard";
 import { packages, services } from "@/lib/data";
+import { createClient } from "@/lib/supabase/server";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: gallery } = await supabase.from("gallery_images").select("id,title,caption,image_url").eq("is_published", true).order("display_order", { ascending: true }).order("created_at", { ascending: false });
   return <>
     <section className="relative min-h-[650px] overflow-hidden bg-[#201b17] text-white">
       <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2200&q=90" alt="African safari landscape" className="absolute inset-0 h-full w-full object-cover opacity-55"/>
@@ -16,6 +21,8 @@ export default function Home() {
       </div></div>
       <div className="absolute bottom-7 right-8 hidden items-center gap-3 text-[9px] uppercase tracking-[.25em] text-white/70 md:flex"><ArrowDown size={14}/> Scroll to discover</div>
     </section>
+
+    {gallery && gallery.length > 0 && <section className="section-pad bg-[#fffaf5]"><div className="container"><div className="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">Moments worth remembering</p><h2 className="serif mt-3 text-4xl text-[#24201d] sm:text-5xl">A glimpse of the journey</h2><p className="mt-3 max-w-xl text-sm leading-7 text-[#75685e]">Discover the places, people and experiences that make every Esperanza journey special.</p></div></div><div className="grid auto-rows-[190px] grid-cols-2 gap-3 sm:auto-rows-[230px] sm:grid-cols-3 sm:gap-4">{gallery.map((item,index)=><figure key={item.id} className={index===0?"group relative col-span-2 row-span-2 overflow-hidden sm:col-span-2": "group relative overflow-hidden"}><img src={item.image_url} alt={item.title||"Esperanza Tourism travel gallery"} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-[#100e0c]/75 via-transparent to-transparent opacity-80"/>{(item.title||item.caption)&&<figcaption className="absolute bottom-0 left-0 p-4 text-white sm:p-5">{item.title&&<span className="serif text-lg sm:text-xl">{item.title}</span>}{item.caption&&<span className="mt-1 block text-xs text-white/80">{item.caption}</span>}</figcaption>}</figure>)}</div></div></section>}
 
     <section className="bg-[#24201d] text-white"><div className="container grid gap-8 py-7 sm:grid-cols-3">
       {[["Curated experiences","Thoughtful journeys, selected with care",Compass],["Personal service","A dedicated team from planning to return",Sparkles],["Travel with confidence","Clear guidance and dependable support",ShieldCheck]].map(([title, desc, Icon]) => { const I = Icon as typeof Compass; return <div key={title as string} className="flex items-center gap-4"><I size={25} className="text-[#f26a00]"/><div><p className="text-sm font-semibold">{title as string}</p><p className="mt-1 text-xs text-white/60">{desc as string}</p></div></div>; })}

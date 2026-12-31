@@ -27,6 +27,7 @@ export default async function AdminPage() {
 
   const links = [
     ["Destinations", "/admin/destinations", "Manage places and destination content"],
+    ["Photo gallery", "/admin/gallery", "Upload, publish and arrange website photos"],
     ["Tour packages", "/admin/packages", "Edit itineraries, prices and availability"],
     ["Enquiries", "/admin/enquiries", "Review and respond to travel requests"],
     ["Bookings", "/admin/bookings", "Track reservations and booking status"],
