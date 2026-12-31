@@ -23,11 +23,15 @@ export default async function Home() {
       <div className="absolute bottom-7 right-8 hidden items-center gap-3 text-[9px] uppercase tracking-[.25em] text-white/70 md:flex"><ArrowDown size={14}/> Scroll to discover</div>
     </section>
 
-    {gallery && gallery.length > 0 && <GalleryOrbit items={gallery} />}
+    {gallery && gallery.length > 0 && (
+      <div id="gallery" className="scroll-mt-24">
+        <GalleryOrbit items={gallery} />
+      </div>
+    )}
 
 
     <section className="bg-[#24201d] text-white"><div className="container grid gap-8 py-7 sm:grid-cols-3">
-      {[["Curated experiences","Thoughtful journeys, selected with care",Compass],["Personal service","A dedicated team from planning to return",Sparkles],["Travel with confidence","Clear guidance and dependable support",ShieldCheck]].map(([title, desc, Icon]) => { const I = Icon as typeof Compass; return <div key={title as string} className="flex items-center gap-4"><I size={25} className="text-[#f26a00]"/><div><p className="text-sm font-semibold">{title as string}</p><p className="mt-1 text-xs text-white/60">{desc as string}</p></div></div>; })}
+      {[[ "Curated experiences","Thoughtful journeys, selected with care",Compass],["Personal service","A dedicated team from planning to return",Sparkles],["Travel with confidence","Clear guidance and dependable support",ShieldCheck]].map(([title, desc, Icon]) => { const I = Icon as typeof Compass; return <div key={title as string} className="flex items-center gap-4"><I size={25} className="text-[#f26a00]"/><div><p className="text-sm font-semibold">{title as string}</p><p className="mt-1 text-xs text-white/60">{desc as string}</p></div></div>; })}
     </div></section>
 
     <section className="section-pad"><div className="container">
