@@ -17,12 +17,17 @@ create table if not exists public.payment_submissions (
 create index if not exists payment_submissions_enquiry_idx on public.payment_submissions(enquiry_id);
 create index if not exists payment_submissions_status_idx on public.payment_submissions(status);
 alter table public.payment_submissions enable row level security;
+create or replace function public.esperanza_enquiry_exists(p_enquiry_id uuid)
+returns boolean language sql stable security definer set search_path = ''
+as $ select exists(select 1 from public.booking_enquiries e where e.id = p_enquiry_id); $;
+revoke all on function public.esperanza_enquiry_exists(uuid) from public;
+grant execute on function public.esperanza_enquiry_exists(uuid) to anon, authenticated;
 drop policy if exists "Customers can submit payment details" on public.payment_submissions;
 create policy "Customers can submit payment details" on public.payment_submissions
 for insert to anon, authenticated
 with check (
   status = 'pending'
-  and exists (select 1 from public.booking_enquiries e where e.id = enquiry_id)
+  and public.esperanza_enquiry_exists(enquiry_id)
 );
 drop policy if exists "Admins can view payment submissions" on public.payment_submissions;
 create policy "Admins can view payment submissions" on public.payment_submissions
