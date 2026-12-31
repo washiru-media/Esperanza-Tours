@@ -14,6 +14,7 @@ const menuLinks = [
   ["Home", "/"],
   ["Destinations", "/destinations"],
   ["Tour Packages", "/tour-packages"],
+  ["Gallery", "/#gallery"],
   ["Accommodation", "/accommodation"],
   ["Transport", "/transport"],
   ["Airport Transfers", "/airport-transfers"],
