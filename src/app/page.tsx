@@ -20,16 +20,16 @@ export default async function Home() {
         className="absolute inset-0 h-full w-full object-cover opacity-45"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#100e0c]/75 via-[#151311]/35 to-[#100e0c]/90" />
-      <div className="container relative z-10 flex min-h-[900px] items-start pb-[390px] pt-14 sm:min-h-[850px] sm:pb-[390px] sm:pt-20">
+      <div className="container relative z-10 flex min-h-[900px] items-start pb-[300px] pt-8 sm:min-h-[850px] sm:pb-[330px] sm:pt-12">
         <div className="max-w-2xl">
           <p className="eyebrow">Discover more. Experience deeply.</p>
-          <h1 className="serif mt-4 max-w-xl text-4xl leading-[1.08] sm:mt-5 sm:text-6xl lg:text-7xl">
+          <h1 className="serif mt-4 max-w-xl text-4xl leading-[1.08] sm:mt-4 sm:text-6xl lg:text-7xl">
             Journeys that stay with you.
           </h1>
-          <p className="mt-4 max-w-lg text-sm leading-7 text-white/85 sm:mt-5 sm:text-base sm:leading-8">
+          <p className="mt-3 max-w-lg text-sm leading-7 text-white/85 sm:mt-4 sm:text-base sm:leading-8">
             From the wild beauty of Kenya to extraordinary escapes beyond, let us shape a journey that feels entirely your own.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
+          <div className="mt-5 flex flex-wrap gap-3 sm:mt-6">
             <Link href="/tour-packages" className="btn-primary">Explore experiences</Link>
             <Link href="/custom-travel" className="btn-outline">Design my journey</Link>
           </div>
