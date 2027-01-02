@@ -42,7 +42,7 @@ export default async function Footer() {
             <Link href="/tour-packages">Tour packages</Link>
             <Link href="/safari">Safari experiences</Link>
             <Link href="/accommodation">Accommodation</Link>
-            <Link href="/gallery">Gallery</Link>
+            <Link href="/#gallery">Gallery</Link>
           </div>
           <div className="footer-link-column">
             <p className="footer-heading">Plan your trip</p>
